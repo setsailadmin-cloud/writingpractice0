@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetSail Academic Writing Course - Trial Class Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .exercise-card {
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .exercise-card:focus-within {
+            border-color: #0ea5e9;
+            transform: translateY(-2px);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.6;
+        }
+        .reading-pane {
+            border-left: 4px solid #bae6fd;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+            background-color: #f0f9ff;
+            padding: 1.5rem;
+            border-radius: 0 1rem 1rem 0;
+        }
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+            .exercise-card { border: 1px solid #e2e8f0; break-inside: avoid; shadow: none; }
+            textarea, input { background: transparent !important; border: 1px solid #cbd5e1 !important; }
+            .timer-display { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-20">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10 no-print">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-sky-600 p-2 rounded-lg">
+                    <i data-lucide="anchor" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-sky-600 tracking-tight leading-none">SetSail Academic Writing</h1>
+                    <p class="text-[10px] text-slate-500 uppercase font-bold mt-1">Trial Class Practice Exercises</p>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="window.print()" class="p-2 text-slate-500 hover:text-sky-600 transition-colors" title="Print to PDF">
+                    <i data-lucide="printer" class="w-5 h-5"></i>
+                </button>
+                <button onclick="clearAll()" class="p-2 text-slate-500 hover:text-red-600 transition-colors" title="Clear All">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 pt-12 space-y-20">
+        
+        <!-- SECTION 1: EXAM PREP -->
+        <section class="space-y-8">
+            <div class="border-l-4 border-sky-500 pl-4">
+                <h2 class="text-3xl font-black uppercase tracking-tighter italic text-slate-800">Preparing for an Essay Exam</h2>
+            </div>
+
+            <div class="exercise-card bg-slate-900 p-8 rounded-3xl shadow-xl text-white space-y-8">
+                <div class="flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-sky-500 p-3 rounded-xl">
+                            <i data-lucide="timer" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Practice 1: 5-Minute Drill</h3>
+                            <p class="text-sky-200 text-sm">Draft a thesis and outline for the prompt below.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 no-print">
+                        <div id="timer_display" class="bg-white/10 px-4 py-2 rounded-lg font-mono text-2xl">05:00</div>
+                        <button id="start_timer" class="bg-sky-500 hover:bg-sky-600 text-white px-6 py-2 rounded-lg font-bold transition-all">Start Timer</button>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 p-6 rounded-2xl leading-relaxed">
+                    <p class="text-sky-100 italic">
+                        <strong>Sample Prompt:</strong> "Some people say there are no more heroes, but I see plenty of heroic people all around me. One person I consider a hero is 
+                        <input id="trial_exam_hero_blank" class="bg-transparent border-b-2 border-sky-400 outline-none px-2 text-white font-bold w-48 focus:border-white transition-colors" placeholder="____________">."
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase text-sky-400 tracking-widest">Draft Thesis Statement</label>
+                        <textarea id="trial_exam_thesis" class="w-full p-4 rounded-xl bg-white/10 border border-white/20 focus:bg-white/20 outline-none text-white transition-all" rows="2" placeholder="State your main argument clearly..."></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase text-sky-400 tracking-widest">Outline (Key Points)</label>
+                        <textarea id="trial_exam_outline" class="w-full p-4 rounded-xl bg-white/10 border border-white/20 focus:bg-white/20 outline-none text-white font-mono text-sm" rows="6" placeholder="I. Introduction&#10;II. Supporting Evidence..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: SAMPLE QUESTIONS -->
+        <section class="space-y-12">
+            <div class="border-l-4 border-slate-700 pl-4">
+                <h2 class="text-3xl font-black uppercase tracking-tighter italic text-slate-800">Sample Exam Questions & Answers</h2>
+            </div>
+
+            <!-- Master Prompt Box -->
+            <div class="bg-sky-50 border border-sky-100 p-8 rounded-2xl space-y-4">
+                <div class="flex items-center gap-2 text-sky-700 font-bold uppercase text-xs">
+                    <i data-lucide="image" class="w-4 h-4"></i>
+                    <span>Master Assignment (25 Minutes)</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed italic">
+                    "Visual images have the power to inspire thought, evoke emotion, create mood, and even make political statements. Complete the statement and write an essay that explains your choice of image... Support your choice by using appropriate examples and details."
+                </p>
+            </div>
+
+            <!-- RESPONSE #1 ANALYSIS -->
+            <div class="space-y-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="bg-slate-100 text-slate-500 text-xs px-2 py-1 rounded">Response #1</span>
+                        Analysis of Picasso's <span class="italic font-serif">Guernica</span>
+                    </h3>
+                    <div class="reading-pane text-slate-700 text-sm leading-relaxed space-y-4">
+                        <p>You might think a memorable picture would have vivid color, an appealing or inspirational theme, or be something you might want to display and look at every day. That is not the case with the picture that is most memorable to me. Rather, it is a large mural, painted in 1937 by the Spanish artist, Pablo Picasso, to protest the bombing of a small village in northern Spain.</p>
+                        <p>Surprisingly, there is no vivid red color to show the flowing blood. One must imagine this, for the mural is startlingly gray, black, and white. But there is no avoiding the horror of the images. The figures are not realistically drawn, but are cubist and abstract, and it is apparent that innocent civilians are being slaughtered. A mother screams with her mouth wide open, her head tipped back in heart-rending anguish, as she holds her dead baby. A soldier lies dead on the ground, clutching his broken sword, and three other people are shown in shock and agony. Animals, including a tortured horse and a crying bird, are also portrayed as innocent victims of the massacre.</p>
+                        <p>Some symbols are open to interpretation. What is the meaning of the bull, which seems simply to be observing, or of the light bulb emitting rays at the top of the mural? Does the bull symbolize brute force, and does the light bulb signify that there is hope? Yet there is no doubt that the distorted, horrible images are intended to shock the viewer. This depiction of human grief is a profound statement of the cruelty and senselessness of war. Limiting the picture to black and white adds a funereal element to the shocking depiction of the catastrophe.</p>
+                        <p>The memory of the picture cannot be forgotten; it is a metaphor for the senselessness and the horror of war. While it was painted to protest atrocities in a long-ago war, it is as relevant today as the recollection of the horrors of September 11. Perhaps it should be shown to all those who contemplate starting a war. Would it be worth it to have another Guernica?</p>
+                    </div>
+                    
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mt-6">
+                        <h4 class="text-xs font-black uppercase text-slate-400 mb-3 tracking-widest">Instructor Assessment: 4/5</h4>
+                        <p class="text-sm italic text-slate-600">"While the writing skills are effective, the organization could be improved... Paragraph 3 has a number of major points; it would be less confusing if each point had its own paragraph."</p>
+                    </div>
+                </div>
+
+                <!-- Response 1 Practices -->
+                <div class="exercise-card bg-white p-8 rounded-2xl shadow-sm border border-slate-200 space-y-8">
+                    <div class="space-y-4">
+                        <label class="text-sm font-bold text-slate-700">Practice 1: Identify one paragraph where multiple points could be separated. How would reorganizing strengthen the essay?</label>
+                        <textarea id="trial_r1_org" class="w-full p-4 rounded-xl border border-slate-200 focus:ring-4 focus:ring-sky-500/10 outline-none bg-slate-50/50"></textarea>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="text-sm font-bold text-slate-700">Which specific example from the essay is the strongest? Could any be developed further to improve the score?</label>
+                        <textarea id="trial_r1_evidence" class="w-full p-4 rounded-xl border border-slate-200 focus:ring-4 focus:ring-sky-500/10 outline-none bg-slate-50/50"></textarea>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="text-sm font-bold text-slate-700">Do you agree with the score of 4? Explain using the strengths and weaknesses mentioned.</label>
+                        <textarea id="trial_r1_agree" class="w-full p-4 rounded-xl border border-slate-200 focus:ring-4 focus:ring-sky-500/10 outline-none bg-slate-50/50"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESPONSE #2 ANALYSIS -->
+            <div class="space-y-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded">Response #2</span>
+                        Analysis of Picasso's <span class="italic font-serif">Guernica</span>
+                    </h3>
+                    <div class="reading-pane text-slate-700 text-sm leading-relaxed space-y-4 bg-orange-50/30 border-orange-200">
+                        <p>The picture I remember is Guernica. It is by Picasso. It is not realist. That means the shapes don’t look real but you know what they are in real life. It is in black and white. It is not in color like most pictures. But it really gets to you. It shows people getting killed or who are already killed. The images make it so you won’t forget it.</p>
+                        <p>What this picture does is to make you know that war kills people and it is just awful. A baby is killed and a soldier is killed. A mother is screaming because her baby is dead. It kills people and it kills animals and even if you are not killed you will probably be screaming or crying. There are lots of ways that life gets destroyed by war. The painting shows many of them.</p>
+                        <p>This picture could be for any war; it doesn’t matter. In that way, it is a universal message. There is nothing in the picture that tells you where it is happening. You don’t know who the people are. There are wars happening today. People suffer now like in Guernica. You remember it because it makes you upset and you wish there would never be a war. Then people wouldn’t have to suffer. This picture is memorable because you remember how the people suffered and they probably didn’t do anything.</p>
+                    </div>
+                </div>
+
+                <!-- Response 2 Practices -->
+                <div class="exercise-card bg-white p-8 rounded-2xl shadow-sm border border-slate-200 space-y-10">
+                    <h3 class="text-xl font-bold border-b pb-4">Practice 2 Assessment</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <label class="text-sm font-bold text-slate-700">Does the essay clearly explain why the student chose Guernica and stay focused on the topic throughout? Give an example.</label>
+                            <textarea id="trial_r2_focus" class="w-full p-4 rounded-xl border border-slate-200 outline-none bg-slate-50/50"></textarea>
+                        </div>
+                        <div class="space-y-4">
+                            <label class="text-sm font-bold text-slate-700">Does the student use specific examples from the painting, and do these examples explain suffering?</label>
+                            <textarea id="trial_r2_details" class="w-full p-4 rounded-xl border border-slate-200 outline-none bg-slate-50/50"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="text-sm font-bold text-slate-700">Is the essay well-organized and easy to follow? Note a clear sequence or unclear/repeated ideas.</label>
+                        <textarea id="trial_r2_org" class="w-full p-4 rounded-xl border border-slate-200 outline-none bg-slate-50/50"></textarea>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <label class="text-sm font-bold text-slate-900">On a scale of 1–5, how would you rate this essay overall? (Explain using clarity/evidence/analysis):</label>
+                            <input id="trial_r2_score" type="number" min="1" max="5" class="w-16 p-2 rounded-lg border-2 border-sky-200 text-center font-bold outline-none focus:border-sky-500">
+                        </div>
+                        <textarea id="trial_r2_explanation" class="w-full p-4 rounded-xl border border-slate-200 outline-none bg-slate-50/50" placeholder="Your score explanation here..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Final Evaluation Agreement -->
+                <div class="bg-sky-900 p-8 rounded-3xl shadow-xl text-white space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-sky-500 p-3 rounded-xl text-white">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Read the following assessment of the essay:</h3>
+                            <p class="text-sky-200 text-sm mt-1">Review the instructor's feedback for Response #2.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-xl text-sm leading-relaxed border-l-4 border-sky-400 font-medium">
+                        "On a scale of 1–5, this essay received a 2. Organizationally, it has three paragraphs and each contains a main idea. However, two of them also include the introduction and conclusion. While they don’t detract from or confuse the author’s ideas, there are numerous errors in grammar and spelling. Most sentences are very short, and the lack of variety detracts from the essay. A strong point of view is maintained, but it gets lost in the unsophisticated and overly informal vocabulary."
+                    </div>
+                    <div class="space-y-4">
+                        <label class="text-sm font-bold text-sky-300">Do you agree or disagree with this assessment? Explain your reasoning using examples from the essay and your own evaluation.</label>
+                        <textarea id="trial_final_comparison" class="w-full p-4 rounded-xl bg-white/10 border border-white/20 focus:bg-white/20 outline-none text-white" rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Action -->
+        <div class="pt-8 flex justify-center no-print">
+            <button onclick="window.print()" class="flex items-center gap-3 px-10 py-5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-2xl shadow-xl shadow-sky-200 transition-all transform hover:-translate-y-1 active:scale-95">
+                <i data-lucide="printer" class="w-6 h-6"></i>
+                Download Trial Class PDF
+            </button>
+        </div>
+    </main>
+
+    <footer class="max-w-4xl mx-auto px-6 py-12 text-center text-slate-400 text-sm">
+        <p>© 2024 SetSail Academic Writing Course. Progress is automatically saved locally.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Timer State
+        let timerSeconds = 300;
+        let timerInterval;
+        const timerDisplay = document.getElementById('timer_display');
+        const startButton = document.getElementById('start_timer');
+
+        startButton.addEventListener('click', () => {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                startButton.innerText = 'Resume Timer';
+                startButton.classList.replace('bg-red-500', 'bg-sky-500');
+            } else {
+                startButton.innerText = 'Pause Timer';
+                startButton.classList.replace('bg-sky-500', 'bg-red-500');
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    const mins = Math.floor(timerSeconds / 60);
+                    const secs = timerSeconds % 60;
+                    timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        timerDisplay.innerText = "TIME!";
+                        timerDisplay.classList.add('text-red-500');
+                    }
+                }, 1000);
+            }
+        });
+
+        // Persistence Logic
+        const inputIds = [
+            'trial_exam_hero_blank', 'trial_exam_thesis', 'trial_exam_outline',
+            'trial_r1_org', 'trial_r1_evidence', 'trial_r1_agree',
+            'trial_r2_focus', 'trial_r2_details', 'trial_r2_org',
+            'trial_r2_score', 'trial_r2_explanation', 'trial_final_comparison'
+        ];
+
+        window.onload = () => {
+            inputIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const saved = localStorage.getItem('setsail_trial_' + id);
+                if (saved) el.value = saved;
+                el.addEventListener('input', (e) => localStorage.setItem('setsail_trial_' + id, e.target.value));
+            });
+        };
+
+        function clearAll() {
+            if (confirm('Clear all Trial Class exercises?')) {
+                inputIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                    localStorage.removeItem('setsail_trial_' + id);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
